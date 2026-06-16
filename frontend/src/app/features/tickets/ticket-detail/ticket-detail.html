@@ -1,0 +1,88 @@
+<section class="page page--narrow">
+  <nav class="breadcrumb">
+    <a routerLink="/tickets">← Volver al listado</a>
+  </nav>
+
+  @if (loading()) {
+    <app-spinner label="Cargando ticket…" />
+  } @else if (error()) {
+    <div class="alert alert--error" role="alert">
+      {{ error() }}
+      <a class="btn btn--sm" routerLink="/tickets">Ir al listado</a>
+    </div>
+  } @else if (ticket(); as t) {
+    <article class="card">
+      <header class="detail__header">
+        <h1>{{ t.title }}</h1>
+        <div class="badges">
+          <app-badge kind="priority" [value]="t.priority" />
+          <app-badge kind="status" [value]="t.status" />
+        </div>
+      </header>
+
+      <p class="detail__desc">{{ t.description }}</p>
+
+      <dl class="meta">
+        <div><dt>Creado por</dt><dd>{{ t.createdBy }}</dd></div>
+        <div><dt>Creado</dt><dd>{{ t.createdAt | date:'dd/MM/yyyy HH:mm' }}</dd></div>
+        <div><dt>Actualizado</dt><dd>{{ t.updatedAt | date:'dd/MM/yyyy HH:mm' }}</dd></div>
+      </dl>
+
+      <!-- Cambio de estado -->
+      <div class="status-actions">
+        <span class="muted small">Cambiar estado:</span>
+        @if (nextStatuses().length === 0) {
+          <span class="muted small">Sin transiciones disponibles.</span>
+        } @else {
+          @for (s of nextStatuses(); track s) {
+            <button class="btn btn--sm btn--outline"
+                    [disabled]="changingStatus()"
+                    (click)="changeStatus(s)">
+              → {{ statusLabels[s] }}
+            </button>
+          }
+        }
+      </div>
+    </article>
+
+    <!-- Comentarios -->
+    <section class="card comments">
+      <h2>Comentarios ({{ t.comments.length }})</h2>
+
+      @if (t.comments.length === 0) {
+        <p class="muted">Aún no hay comentarios.</p>
+      } @else {
+        <ul class="comment-list">
+          @for (c of t.comments; track c.id) {
+            <li class="comment">
+              <div class="comment__head">
+                <strong>{{ c.createdBy }}</strong>
+                <span class="muted small">{{ c.createdAt | date:'dd/MM/yyyy HH:mm' }}</span>
+              </div>
+              <p class="comment__text">{{ c.text }}</p>
+            </li>
+          }
+        </ul>
+      }
+
+      <form class="comment-form" [formGroup]="commentForm" (ngSubmit)="addComment()" novalidate>
+        <label for="comment">Agregar comentario</label>
+        <textarea id="comment" rows="3" formControlName="text"
+                  [class.invalid]="text.invalid && text.touched"
+                  placeholder="Escribe un comentario…"></textarea>
+        @if (text.invalid && text.touched) {
+          <p class="error">
+            @if (text.errors?.['required']) { El comentario es requerido. }
+            @else if (text.errors?.['minlength']) { Debe tener al menos 2 caracteres. }
+            @else if (text.errors?.['maxlength']) { No puede superar 1000 caracteres. }
+          </p>
+        }
+        <div class="comment-form__actions">
+          <button type="submit" class="btn btn--primary btn--sm" [disabled]="addingComment()">
+            {{ addingComment() ? 'Enviando…' : 'Comentar' }}
+          </button>
+        </div>
+      </form>
+    </section>
+  }
+</section>

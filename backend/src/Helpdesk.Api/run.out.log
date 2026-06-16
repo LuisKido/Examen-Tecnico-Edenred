@@ -1,0 +1,22 @@
+Usando la configuración de inicio de C:\Dev\Examen Tecnico Edenred\backend\src\Helpdesk.Api\Properties\launchSettings.json...
+[19:07:23 INF] Now listening on: http://localhost:5184
+[19:07:23 INF] Application started. Press Ctrl+C to shut down.
+[19:07:23 INF] Hosting environment: Development
+[19:07:23 INF] Content root path: C:\Dev\Examen Tecnico Edenred\backend\src\Helpdesk.Api
+[19:07:42 INF] HTTP POST /api/tickets responded 400 in 120.8050 ms
+[19:08:05 INF] HTTP GET /api/tickets responded 200 in 134.6696 ms
+[19:08:05 INF] HTTP GET /api/tickets responded 200 in 48.1825 ms
+[19:08:06 INF] Ticket f613b7f6-1a7e-4c80-a17f-473878234ee3 creado por luis@corp.com
+[19:08:06 INF] HTTP POST /api/tickets responded 201 in 28.3260 ms
+[19:08:18 INF] HTTP PATCH /api/tickets//status responded 404 in 0.1045 ms
+[19:08:18 INF] HTTP PATCH /api/tickets//status responded 404 in 0.0483 ms
+[19:08:18 INF] HTTP GET /api/tickets/00000000-0000-0000-0000-000000000000 responded 404 in 48.2688 ms
+[19:08:49 INF] HTTP GET / responded 404 in 0.1851 ms
+[19:09:05 INF] Ticket 899790e2-b553-4582-863f-9e19616f039f creado por luis@corp.com
+[19:09:05 INF] HTTP POST /api/tickets responded 201 in 6.6280 ms
+[19:09:05 INF] HTTP PATCH /api/tickets/899790e2-b553-4582-863f-9e19616f039f/status responded 409 in 26.2483 ms
+[19:09:05 INF] Ticket 899790e2-b553-4582-863f-9e19616f039f cambió de Open a InProgress por luis@corp.com
+[19:09:05 INF] HTTP PATCH /api/tickets/899790e2-b553-4582-863f-9e19616f039f/status responded 200 in 7.0962 ms
+[19:09:05 INF] Comentario d8513156-50f9-4932-8a89-f2e279e4a97d agregado al ticket 899790e2-b553-4582-863f-9e19616f039f por luis@corp.com
+[19:09:05 INF] HTTP POST /api/tickets/899790e2-b553-4582-863f-9e19616f039f/comments responded 201 in 14.0686 ms
+[19:09:05 INF] HTTP GET /api/tickets/899790e2-b553-4582-863f-9e19616f039f responded 200 in 3.2674 ms

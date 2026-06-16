@@ -1,0 +1,84 @@
+.page__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+h1 { margin: 0 0 0.25rem; font-size: 1.5rem; }
+
+.filters {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  background: #fff;
+  padding: 1rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.field { display: flex; flex-direction: column; gap: 0.35rem; }
+.field--grow { flex: 1 1 220px; }
+.field label { font-size: 0.8rem; font-weight: 600; color: #374151; }
+.field input, .field select {
+  padding: 0.5rem 0.65rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.table-wrap { overflow-x: auto; background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; }
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { text-align: left; padding: 0.75rem 1rem; border-bottom: 1px solid #f1f5f9; }
+.table th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; color: #6b7280; }
+.table tbody tr:hover { background: #f9fafb; }
+.cell-action { text-align: right; }
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+.pagination__info { color: #6b7280; font-size: 0.9rem; }
+
+.empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  background: #fff;
+  border: 1px dashed #d1d5db;
+  border-radius: 0.75rem;
+}
+.empty p { color: #6b7280; margin-bottom: 1rem; }
+
+/* Responsive: tabla → tarjetas en móvil */
+@media (max-width: 720px) {
+  .table thead { display: none; }
+  .table, .table tbody, .table tr, .table td { display: block; width: 100%; }
+  .table tr {
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    margin: 0.75rem;
+    padding: 0.25rem 0;
+  }
+  .table td {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid #f1f5f9;
+  }
+  .table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #6b7280;
+  }
+  .table td:last-child { border-bottom: none; }
+  .cell-action { justify-content: flex-end; }
+  .cell-action::before { content: ''; }
+}

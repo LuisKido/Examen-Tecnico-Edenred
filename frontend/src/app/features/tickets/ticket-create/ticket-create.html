@@ -1,0 +1,53 @@
+<section class="page page--narrow">
+  <nav class="breadcrumb">
+    <a routerLink="/tickets">← Volver al listado</a>
+  </nav>
+
+  <h1>Nuevo ticket</h1>
+
+  <form class="form card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="field">
+      <label for="title">Título <span class="req">*</span></label>
+      <input id="title" type="text" formControlName="title"
+             [class.invalid]="title.invalid && title.touched"
+             aria-describedby="title-error" />
+      @if (title.invalid && title.touched) {
+        <p id="title-error" class="error">
+          @if (title.errors?.['required']) { El título es requerido. }
+          @else if (title.errors?.['minlength']) { Debe tener al menos 5 caracteres. }
+          @else if (title.errors?.['maxlength']) { No puede superar 120 caracteres. }
+        </p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="description">Descripción <span class="req">*</span></label>
+      <textarea id="description" rows="6" formControlName="description"
+                [class.invalid]="description.invalid && description.touched"
+                aria-describedby="description-error"></textarea>
+      @if (description.invalid && description.touched) {
+        <p id="description-error" class="error">
+          @if (description.errors?.['required']) { La descripción es requerida. }
+          @else if (description.errors?.['minlength']) { Debe tener al menos 10 caracteres. }
+          @else if (description.errors?.['maxlength']) { No puede superar 2000 caracteres. }
+        </p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="priority">Prioridad</label>
+      <select id="priority" formControlName="priority">
+        @for (p of priorities; track p) {
+          <option [value]="p">{{ priorityLabels[p] }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="form__actions">
+      <a class="btn btn--ghost" routerLink="/tickets">Cancelar</a>
+      <button type="submit" class="btn btn--primary" [disabled]="submitting()">
+        {{ submitting() ? 'Creando…' : 'Crear ticket' }}
+      </button>
+    </div>
+  </form>
+</section>

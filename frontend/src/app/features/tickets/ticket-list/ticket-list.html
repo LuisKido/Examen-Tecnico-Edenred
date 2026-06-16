@@ -1,0 +1,97 @@
+<section class="page">
+  <header class="page__header">
+    <div>
+      <h1>Tickets de soporte</h1>
+      <p class="muted">Gestiona las incidencias del helpdesk corporativo.</p>
+    </div>
+    <a class="btn btn--primary" routerLink="/tickets/new">+ Nuevo ticket</a>
+  </header>
+
+  <!-- Filtros -->
+  <form class="filters" (submit)="$event.preventDefault()">
+    <div class="field field--grow">
+      <label for="search">Buscar</label>
+      <input id="search" type="search" [formControl]="search"
+             placeholder="Buscar en título o descripción…" />
+    </div>
+
+    <div class="field">
+      <label for="status">Estado</label>
+      <select id="status" [value]="statusFilter()" (change)="onStatusChange($any($event.target).value)">
+        <option value="">Todos</option>
+        @for (s of statuses; track s) {
+          <option [value]="s">{{ statusLabels[s] }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="priority">Prioridad</label>
+      <select id="priority" [value]="priorityFilter()" (change)="onPriorityChange($any($event.target).value)">
+        <option value="">Todas</option>
+        @for (p of priorities; track p) {
+          <option [value]="p">{{ priorityLabels[p] }}</option>
+        }
+      </select>
+    </div>
+
+    <button type="button" class="btn btn--ghost" (click)="clearFilters()">Limpiar</button>
+  </form>
+
+  <!-- Estados de carga / error / vacío -->
+  @if (loading()) {
+    <app-spinner label="Cargando tickets…" />
+  } @else if (error()) {
+    <div class="alert alert--error" role="alert">
+      {{ error() }}
+      <button class="btn btn--sm" (click)="load()">Reintentar</button>
+    </div>
+  } @else if (tickets().length === 0) {
+    <div class="empty">
+      <p>No hay tickets que coincidan con los filtros.</p>
+      <a class="btn btn--primary" routerLink="/tickets/new">Crear el primero</a>
+    </div>
+  } @else {
+    <!-- Tabla (desktop) / cards (móvil) -->
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Título</th>
+            <th>Prioridad</th>
+            <th>Estado</th>
+            <th>Comentarios</th>
+            <th>Creado</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (t of tickets(); track t.id) {
+            <tr>
+              <td data-label="Título">
+                <a class="link" [routerLink]="['/tickets', t.id]">{{ t.title }}</a>
+                <div class="muted small">{{ t.createdBy }}</div>
+              </td>
+              <td data-label="Prioridad"><app-badge kind="priority" [value]="t.priority" /></td>
+              <td data-label="Estado"><app-badge kind="status" [value]="t.status" /></td>
+              <td data-label="Comentarios">{{ t.commentCount }}</td>
+              <td data-label="Creado">{{ t.createdAt | date:'dd/MM/yyyy HH:mm' }}</td>
+              <td class="cell-action">
+                <a class="btn btn--sm" [routerLink]="['/tickets', t.id]">Ver</a>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Paginación -->
+    <nav class="pagination" aria-label="Paginación">
+      <button class="btn btn--sm" [disabled]="page() === 1" (click)="goToPage(page() - 1)">‹ Anterior</button>
+      <span class="pagination__info">
+        Página {{ page() }} de {{ totalPages() }} · {{ totalItems() }} tickets
+      </span>
+      <button class="btn btn--sm" [disabled]="page() >= totalPages()" (click)="goToPage(page() + 1)">Siguiente ›</button>
+    </nav>
+  }
+</section>

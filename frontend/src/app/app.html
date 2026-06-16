@@ -1,0 +1,30 @@
+<header class="navbar">
+  <div class="navbar__inner">
+    <a class="brand" routerLink="/tickets">
+      <span class="brand__mark">🎫</span> Helpdesk
+    </a>
+    <div class="navbar__user">
+      <label for="user" class="sr-only">Usuario actual</label>
+      <span class="muted small">Usuario:</span>
+      <select id="user" [value]="currentUser.userId()" (change)="onUserChange($any($event.target).value)">
+        @for (u of users; track u) {
+          <option [value]="u">{{ u }}</option>
+        }
+      </select>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <router-outlet />
+</main>
+
+<!-- Toasts -->
+<div class="toasts" aria-live="polite" aria-atomic="true">
+  @for (n of notifications.notifications(); track n.id) {
+    <div class="toast" [class]="'toast--' + n.kind" role="status">
+      <span>{{ n.message }}</span>
+      <button class="toast__close" (click)="notifications.dismiss(n.id)" aria-label="Cerrar">×</button>
+    </div>
+  }
+</div>

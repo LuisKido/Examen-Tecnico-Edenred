@@ -1,0 +1,28 @@
+# ---------- .NET ----------
+bin/
+obj/
+out/
+*.user
+*.suo
+.vs/
+*.db
+*.db-shm
+*.db-wal
+[Tt]humbs.db
+
+# ---------- Node / Angular ----------
+node_modules/
+dist/
+.angular/
+npm-debug.log*
+yarn-error.log*
+
+# ---------- Env / secrets ----------
+*.env
+.env.local
+appsettings.*.local.json
+
+# ---------- IDE ----------
+.idea/
+*.swp
+.DS_Store

@@ -1,0 +1,116 @@
+{
+  "info": {
+    "name": "Helpdesk API — Examen Técnico",
+    "description": "Colección para la API de Tickets de Soporte (.NET 8). Configura las variables baseUrl y xUser.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5184" },
+    { "key": "xUser", "value": "ana@corp.com" },
+    { "key": "ticketId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Tickets - Listar (filtros + paginación)",
+      "request": {
+        "method": "GET",
+        "header": [ { "key": "X-User", "value": "{{xUser}}" } ],
+        "url": {
+          "raw": "{{baseUrl}}/api/tickets?page=1&pageSize=10&status=&priority=&q=",
+          "host": [ "{{baseUrl}}" ],
+          "path": [ "api", "tickets" ],
+          "query": [
+            { "key": "page", "value": "1" },
+            { "key": "pageSize", "value": "10" },
+            { "key": "status", "value": "" },
+            { "key": "priority", "value": "" },
+            { "key": "q", "value": "" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Tickets - Crear",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code === 201) {",
+              "  pm.collectionVariables.set('ticketId', pm.response.json().id);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-User", "value": "{{xUser}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"No puedo acceder al portal\",\n  \"description\": \"El portal devuelve error 500 de forma intermitente desde ayer.\",\n  \"priority\": \"High\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/tickets", "host": [ "{{baseUrl}}" ], "path": [ "api", "tickets" ] }
+      }
+    },
+    {
+      "name": "Tickets - Detalle",
+      "request": {
+        "method": "GET",
+        "header": [ { "key": "X-User", "value": "{{xUser}}" } ],
+        "url": { "raw": "{{baseUrl}}/api/tickets/{{ticketId}}", "host": [ "{{baseUrl}}" ], "path": [ "api", "tickets", "{{ticketId}}" ] }
+      }
+    },
+    {
+      "name": "Tickets - Actualizar (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-User", "value": "{{xUser}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"No puedo acceder al portal (actualizado)\",\n  \"description\": \"Actualizo la descripción con más detalle del error 500.\",\n  \"priority\": \"Critical\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/tickets/{{ticketId}}", "host": [ "{{baseUrl}}" ], "path": [ "api", "tickets", "{{ticketId}}" ] }
+      }
+    },
+    {
+      "name": "Tickets - Cambiar estado (PATCH) → InProgress",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-User", "value": "{{xUser}}" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"status\": \"InProgress\"\n}" },
+        "url": { "raw": "{{baseUrl}}/api/tickets/{{ticketId}}/status", "host": [ "{{baseUrl}}" ], "path": [ "api", "tickets", "{{ticketId}}", "status" ] }
+      }
+    },
+    {
+      "name": "Comentarios - Agregar",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-User", "value": "{{xUser}}" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"text\": \"Escalado a infraestructura, en seguimiento.\"\n}" },
+        "url": { "raw": "{{baseUrl}}/api/tickets/{{ticketId}}/comments", "host": [ "{{baseUrl}}" ], "path": [ "api", "tickets", "{{ticketId}}", "comments" ] }
+      }
+    },
+    {
+      "name": "Comentarios - Listar",
+      "request": {
+        "method": "GET",
+        "header": [ { "key": "X-User", "value": "{{xUser}}" } ],
+        "url": { "raw": "{{baseUrl}}/api/tickets/{{ticketId}}/comments", "host": [ "{{baseUrl}}" ], "path": [ "api", "tickets", "{{ticketId}}", "comments" ] }
+      }
+    }
+  ]
+}
