@@ -8,16 +8,33 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace Helpdesk.Infrastructure;
 
-/// <summary>Registro de la capa de infraestructura (EF Core + SQLite, repos, reloj).</summary>
+/// <summary>
+/// Registro de la capa de infraestructura (EF Core + repositorios + reloj).
+/// El proveedor de base de datos se elige por configuración (<c>DatabaseProvider</c>):
+/// "Sqlite" (por defecto) o "SqlServer".
+/// </summary>
 public static class DependencyInjection
 {
     public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
-        var connectionString = configuration.GetConnectionString("Default")
-                               ?? "Data Source=helpdesk.db";
+        var provider = configuration["DatabaseProvider"] ?? "Sqlite";
 
         services.AddDbContext<HelpdeskDbContext>(options =>
-            options.UseSqlite(connectionString));
+        {
+            if (provider.Equals("SqlServer", StringComparison.OrdinalIgnoreCase))
+            {
+                var cs = configuration.GetConnectionString("SqlServer")
+                         ?? @"Server=localhost\SQLEXPRESS;Database=HelpdeskApp;Trusted_Connection=True;TrustServerCertificate=True;";
+                options.UseSqlServer(cs);
+            }
+            else
+            {
+                var cs = configuration.GetConnectionString("Sqlite")
+                         ?? configuration.GetConnectionString("Default")
+                         ?? "Data Source=helpdesk.db";
+                options.UseSqlite(cs);
+            }
+        });
 
         services.AddScoped<ITicketRepository, TicketRepository>();
         services.AddScoped<ICommentRepository, CommentRepository>();

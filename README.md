@@ -28,9 +28,32 @@ cd backend
 dotnet restore
 dotnet run --project src/Helpdesk.Api
 ```
-- Al arrancar aplica migraciones EF Core y siembra datos de ejemplo en `helpdesk.db` (SQLite).
+- Por defecto usa **SQLite**: aplica migraciones EF Core y siembra datos en `helpdesk.db`. No requiere instalar nada.
 - API en **http://localhost:5184** · Swagger en **http://localhost:5184/swagger**.
 - Tests: `dotnet test` (24 tests).
+
+#### Proveedor de base de datos configurable (SQLite ↔ SQL Server)
+La persistencia se elige por configuración en `backend/src/Helpdesk.Api/appsettings.json`,
+sin tocar código — útil para pasar de un entorno local a uno tipo producción:
+
+| `DatabaseProvider` | Comportamiento | Requisitos |
+|---|---|---|
+| `"Sqlite"` *(por defecto)* | Archivo `helpdesk.db`, migraciones EF Core | Ninguno (clone-and-run) |
+| `"SqlServer"` | Crea la base `HelpdeskApp` y su esquema desde el modelo EF (`EnsureCreated`) | SQL Server / SQL Express corriendo |
+
+Para usar **SQL Server Express**:
+```jsonc
+// appsettings.json
+"DatabaseProvider": "SqlServer",
+"ConnectionStrings": {
+  "Sqlite": "Data Source=helpdesk.db",
+  "SqlServer": "Server=localhost\\SQLEXPRESS;Database=HelpdeskApp;Trusted_Connection=True;TrustServerCertificate=True;"
+}
+```
+- Ajusta `Server=` con el nombre de tu instancia (el mismo que usas en SSMS). La barra va **doble** (`\\`) en JSON.
+- La base `HelpdeskApp` se crea **automáticamente** al arrancar (con tablas y datos de ejemplo); no hay que crearla a mano.
+- Se usa un nombre distinto (`HelpdeskApp`) al de los scripts de la Sección 3 (`HelpdeskDb`) para que no colisionen: son modelos diferentes.
+- Para autenticación SQL en vez de Windows: `...;User Id=sa;Password=TuPassword;TrustServerCertificate=True;`.
 
 ### 2) Frontend (Angular)
 ```bash

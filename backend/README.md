@@ -21,7 +21,11 @@ dotnet test                                # 24 tests
 ```
 
 ## Notas
-- Persistencia **SQLite** con migraciones EF Core; se aplica `Migrate()` y se siembran datos al arranque.
+- **Proveedor de base configurable** (`DatabaseProvider` en `appsettings.json`):
+  - `"Sqlite"` (por defecto): archivo `helpdesk.db` con migraciones EF Core (`Migrate()`).
+  - `"SqlServer"`: crea la base `HelpdeskApp` y su esquema desde el modelo (`EnsureCreated()`).
+  Ver detalle y cadenas de conexión en el [README raíz](../README.md#proveedor-de-base-de-datos-configurable-sqlite--sql-server).
+- Datos de ejemplo sembrados al arranque (`DbSeeder`).
 - Usuario actual desde el header **`X-User`** (stub de auth, `ICurrentUser`).
 - Errores consistentes vía middleware: `400 / 404 / 409 / 500`.
 

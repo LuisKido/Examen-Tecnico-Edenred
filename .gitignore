@@ -4,6 +4,7 @@ obj/
 out/
 *.user
 *.suo
+*.log
 .vs/
 *.db
 *.db-shm

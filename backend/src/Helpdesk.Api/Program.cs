@@ -99,11 +99,14 @@ builder.Services.AddSwaggerGen(options =>
 
 var app = builder.Build();
 
-// --- Migración + seed al arranque ---
+// --- Esquema + seed al arranque ---
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<HelpdeskDbContext>();
-    await db.Database.MigrateAsync();
+    if (db.Database.IsSqlite())
+        await db.Database.MigrateAsync();        // SQLite: aplica migraciones EF Core
+    else
+        await db.Database.EnsureCreatedAsync();  // SQL Server: crea el esquema desde el modelo
     await DbSeeder.SeedAsync(db);
 }
 
