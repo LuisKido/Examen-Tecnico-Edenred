@@ -57,11 +57,19 @@
       <table class="table">
         <thead>
           <tr>
-            <th>Título</th>
-            <th>Prioridad</th>
-            <th>Estado</th>
+            <th [attr.aria-sort]="ariaSort('title')">
+              <button type="button" class="th-sort" (click)="sort('title')">Título <span class="th-sort__icon">{{ sortIcon('title') }}</span></button>
+            </th>
+            <th [attr.aria-sort]="ariaSort('priority')">
+              <button type="button" class="th-sort" (click)="sort('priority')">Prioridad <span class="th-sort__icon">{{ sortIcon('priority') }}</span></button>
+            </th>
+            <th [attr.aria-sort]="ariaSort('status')">
+              <button type="button" class="th-sort" (click)="sort('status')">Estado <span class="th-sort__icon">{{ sortIcon('status') }}</span></button>
+            </th>
             <th>Comentarios</th>
-            <th>Creado</th>
+            <th [attr.aria-sort]="ariaSort('createdAt')">
+              <button type="button" class="th-sort" (click)="sort('createdAt')">Creado <span class="th-sort__icon">{{ sortIcon('createdAt') }}</span></button>
+            </th>
             <th></th>
           </tr>
         </thead>

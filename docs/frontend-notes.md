@@ -48,6 +48,9 @@ src/app/
 - **Interceptores HTTP**: `x-user` agrega el header de trazabilidad en cada request;
   `error` traduce los códigos del backend (`400/404/409/500`) a mensajes amigables y
   los muestra como *toast* (no se usa `alert()`).
+- **Ordenamiento server-side**: los encabezados de la tabla (Título, Prioridad, Estado,
+  Creado) son clicables; alternan el campo y la dirección (`sortBy`/`desc`) y se reflejan
+  con un indicador ▲/▼ y `aria-sort` para accesibilidad. El backend resuelve el orden.
 - **Manejo de estados de UI**: cada vista contempla *loading* (spinner), *error*
   (con reintento) y *vacío* — se evitan las "pantallas en blanco".
 - **Transiciones de estado**: el detalle sólo ofrece los estados válidos siguientes

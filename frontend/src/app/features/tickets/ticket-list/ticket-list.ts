@@ -42,6 +42,33 @@ export class TicketList implements OnInit {
   readonly totalItems = signal(0);
   readonly totalPages = signal(0);
 
+  // Orden: campo activo y dirección (true = descendente).
+  readonly sortBy = signal('createdAt');
+  readonly desc = signal(true);
+
+  /** Alterna el orden por una columna: misma columna invierte dirección; otra resetea a desc. */
+  sort(column: string): void {
+    if (this.sortBy() === column) {
+      this.desc.update(d => !d);
+    } else {
+      this.sortBy.set(column);
+      this.desc.set(true);
+    }
+    this.load();
+  }
+
+  /** Indicador visual (▲/▼) para el encabezado de la columna activa. */
+  sortIcon(column: string): string {
+    if (this.sortBy() !== column) return '';
+    return this.desc() ? '▼' : '▲';
+  }
+
+  /** Valor de aria-sort para accesibilidad. */
+  ariaSort(column: string): 'ascending' | 'descending' | 'none' {
+    if (this.sortBy() !== column) return 'none';
+    return this.desc() ? 'descending' : 'ascending';
+  }
+
   ngOnInit(): void {
     this.search.valueChanges
       .pipe(debounceTime(300), distinctUntilChanged())
@@ -83,7 +110,9 @@ export class TicketList implements OnInit {
       priority: this.priorityFilter() || null,
       q: this.search.value || null,
       page: this.page(),
-      pageSize: this.pageSize()
+      pageSize: this.pageSize(),
+      sortBy: this.sortBy(),
+      desc: this.desc()
     }).subscribe({
       next: result => {
         this.tickets.set(result.items);
