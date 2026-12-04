@@ -30,7 +30,7 @@ dotnet run --project src/Helpdesk.Api
 ```
 - Por defecto usa **SQLite**: aplica migraciones EF Core y siembra datos en `helpdesk.db`. No requiere instalar nada.
 - API en **http://localhost:5184** · Swagger en **http://localhost:5184/swagger**.
-- Tests: `dotnet test` (24 tests).
+- Tests: `dotnet test` (31 tests: unitarios + integración).
 
 #### Proveedor de base de datos configurable (SQLite ↔ SQL Server)
 La persistencia se elige por configuración en `backend/src/Helpdesk.Api/appsettings.json`,

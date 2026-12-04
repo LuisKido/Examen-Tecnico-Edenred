@@ -17,7 +17,7 @@ backend/
 ```bash
 dotnet restore
 dotnet run --project src/Helpdesk.Api      # API + Swagger en http://localhost:5184/swagger
-dotnet test                                # 24 tests
+dotnet test                                # 31 tests (unitarios + integración)
 ```
 
 ## Notas
